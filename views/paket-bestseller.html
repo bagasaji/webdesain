@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Paket Best Seller | AMINDESIGN</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body class="paket-page">
+
+<header>
+  <nav>
+    <h1>AMINDESIGN</h1>
+    <div>
+      <a href="/">Home</a>
+      <span class="nav-dropdown">
+        <a href="#" id="hargaToggle">
+          Harga <i class="fa-solid fa-chevron-down"></i>
+        </a>
+        <div class="dropdown-menu" id="hargaMenu">
+          <a href="/paket-standar">Paket Standar</a>
+          <a href="/paket-bestseller">Paket Best Seller</a>
+          <a href="/paket-premium">Paket Premium</a>
+        </div>
+      </span>
+      <a href="/#portfolio">Portfolio</a>
+      <a href="/#kontak">Kontak</a>
+    </div>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero paket-hero">
+  <div class="paket-hero-text">
+    <h2>Paket Best Seller</h2>
+    <p>
+      Paket favorit klien yang menginginkan desain rumah lebih detail,
+      seimbang antara estetika, fungsi, dan kesiapan pembangunan.
+    </p>
+    <p class="price big">Rp75.000 / m²</p>
+
+    <a class="btn wa-btn">
+      <i class="fa-brands fa-whatsapp"></i> Konsultasi Paket Best Seller
+    </a>
+  </div>
+
+  <div class="paket-hero-image">
+    <img
+      src="https://images.unsplash.com/photo-1598928506311-c55ded91a20c"
+      alt="Desain Rumah Best Seller"
+    />
+  </div>
+</section>
+
+<!-- DESKRIPSI -->
+<section class="paket-detail">
+  <h2 class="section-title">Deskripsi Paket</h2>
+
+  <p class="paket-desc">
+    Paket Best Seller dirancang untuk klien yang menginginkan hasil
+    desain lebih matang dan siap direalisasikan. Selain tampilan
+    eksterior, paket ini mulai memperhatikan kualitas ruang interior
+    serta detail teknis bangunan.
+  </p>
+
+  <p class="paket-desc">
+    Sangat cocok untuk rumah tinggal modern, rumah dua lantai,
+    maupun proyek hunian dengan kebutuhan desain yang lebih kompleks.
+  </p>
+</section>
+
+<!-- ================= CONTOH DESAIN ================= -->
+<!-- ================= CONTOH DESAIN ================= -->
+<section class="paket-gallery">
+  <h2 class="section-title">Contoh Hasil Desain Paket Best Seller</h2>
+  <p class="section-desc">
+    Paket Best Seller merupakan pilihan favorit klien karena
+    memberikan keseimbangan antara kualitas visual, detail teknis,
+    dan efisiensi biaya. Berikut contoh hasil desain yang telah dikerjakan.
+  </p>
+
+  <div class="grid portfolio-grid">
+
+    <figure class="portfolio-item">
+      <img
+        src="images/p3.jpg"
+        alt="Fasad Rumah Modern Minimalis"
+      >
+      <figcaption>Fasad Rumah Modern Minimalis</figcaption>
+    </figure>
+
+    <figure class="portfolio-item">
+      <img
+        src="images/p2.jpg"
+        alt="Visualisasi 3D Eksterior Rumah"
+      >
+      <figcaption>Visualisasi 3D Eksterior Realistis</figcaption>
+    </figure>
+
+    <figure class="portfolio-item">
+      <img
+        src="images/p1.jpg"
+        alt="Denah Rumah Modern"
+      >
+      <figcaption>Denah Tata Ruang Efisien</figcaption>
+    </figure>
+
+  </div>
+</section>
+
+
+
+<footer>© 2026 AMINDESIGN</footer>
+
+<script>
+const toggle = document.getElementById('hargaToggle');
+const menu = document.getElementById('hargaMenu');
+
+toggle.addEventListener('click', e => {
+  e.preventDefault();
+  menu.classList.toggle('active');
+});
+
+document.addEventListener('click', e => {
+  if (!e.target.closest('.nav-dropdown')) {
+    menu.classList.remove('active');
+  }
+});
+
+document.querySelector('.wa-btn').addEventListener('click', () => {
+  window.open(
+    'https://wa.me/6285165593317?text=Halo AMINDESIGN, saya ingin konsultasi Paket Best Seller.',
+    '_blank'
+  );
+});
+</script>
+
+</body>
+</html>
