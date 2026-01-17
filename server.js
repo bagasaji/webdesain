@@ -2,7 +2,7 @@ const express = require('express');
 const path = require('path');
 
 const app = express();
-const PORT = 3000; // PORT LOCAL
+const PORT = process.env.PORT || 3000;
 
 // ================= STATIC FILE =================
 app.use(express.static(path.join(__dirname, 'public')));
@@ -38,37 +38,19 @@ app.get('/desaininterior', (req, res) => {
 });
 
 // ================= REDIRECT (.html → clean URL) =================
+const redirects = [
+  'paket-standar',
+  'paket-bestseller',
+  'paket-premium',
+  'desainbangunan',
+  'desaininterior'
+];
 
-// paket
-app.get('/paket-standar.html', (req, res) => {
-  res.redirect('/paket-standar');
+redirects.forEach(page => {
+  app.get(`/${page}.html`, (req, res) => {
+    res.redirect(`/${page}`);
+  });
 });
-
-app.get('/paket-bestseller.html', (req, res) => {
-  res.redirect('/paket-bestseller');
-});
-
-app.get('/paket-premium.html', (req, res) => {
-  res.redirect('/paket-premium');
-});
-
-// portfolio
-app.get('/desainbangunan.html', (req, res) => {
-  res.redirect('/desainbangunan');
-});
-
-app.get('/desaininterior.html', (req, res) => {
-  res.redirect('/desaininterior');
-});
-
-app.get('/desaininterior', (req, res) => {
-  res.sendFile(__dirname + '/views/desaininterior.html');
-});
-
-app.get('/desainbangunan', (req, res) => {
-  res.sendFile(__dirname + '/views/desainbangunan.html');
-});
-
 
 // ================= WHATSAPP REDIRECT =================
 app.get('/whatsapp', (req, res) => {
@@ -101,5 +83,5 @@ app.use((req, res) => {
 
 // ================= START SERVER =================
 app.listen(PORT, () => {
-  console.log(`🚀 Server LOCAL jalan di http://localhost:${PORT}`);
+  console.log(`🚀 Server jalan di port ${PORT}`);
 });
